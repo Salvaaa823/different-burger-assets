@@ -1,0 +1,26 @@
+{
+  "name": "different-burger-assets",
+  "version": "1.0.0",
+  "description": "Repositorio de imágenes optimizadas servidas mediante GitHub Pages",
+  "main": "scripts/download-and-optimize.js",
+  "scripts": {
+    "optimize": "node scripts/download-and-optimize.js"
+  },
+  "keywords": [
+    "images",
+    "assets",
+    "github-pages",
+    "optimization"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "csv-parse": "^5.5.0",
+    "node-fetch": "^2.7.0",
+    "slugify": "^1.6.6"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.0"
+  }
+}
+
