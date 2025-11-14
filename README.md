@@ -76,6 +76,47 @@ https://TU-USUARIO.github.io/different-burger-assets/carousel/imagen.webp
 https://TU-USUARIO.github.io/different-burger-assets/home/imagen.avif
 ```
 
+### 📡 API de Imágenes (JSON)
+
+El script genera automáticamente un archivo `images.json` con todas las URLs disponibles:
+
+**Endpoint:** `https://TU-USUARIO.github.io/different-burger-assets/images.json`
+
+Este JSON contiene:
+- `images.jpg` - Array con todas las URLs JPG
+- `images.webp` - Array con todas las URLs WebP  
+- `images.avif` - Array con todas las URLs AVIF
+- `images.originals` - Array con imágenes originales
+- `byFolder` - Estructura organizada por carpetas
+
+**Ejemplo de uso:**
+
+```javascript
+// Obtener todas las URLs de imágenes
+fetch('https://TU-USUARIO.github.io/different-burger-assets/images.json')
+  .then(res => res.json())
+  .then(data => {
+    console.log('Total JPG:', data.total.jpg);
+    console.log('Total WebP:', data.total.webp);
+    console.log('Total AVIF:', data.total.avif);
+    
+    // Usar una imagen específica
+    const firstJpg = data.images.jpg[0];
+    console.log('Primera imagen JPG:', firstJpg.url);
+    
+    // Filtrar por carpeta
+    const productImages = data.images.jpg.filter(img => 
+      img.path.startsWith('products/')
+    );
+  });
+```
+
+**Regenerar el índice manualmente:**
+
+```bash
+npm run generate-index
+```
+
 ### Ejemplo de uso en HTML
 
 ```html

@@ -4,7 +4,8 @@
   "description": "Repositorio de imágenes optimizadas servidas mediante GitHub Pages",
   "main": "scripts/download-and-optimize.js",
   "scripts": {
-    "optimize": "node scripts/download-and-optimize.js"
+    "optimize": "node scripts/download-and-optimize.js",
+    "generate-index": "node scripts/generate-images-index.js"
   },
   "keywords": [
     "images",

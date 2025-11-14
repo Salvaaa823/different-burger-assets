@@ -162,5 +162,15 @@ function guessFolder(row) {
   console.log(`  - Errores: ${totalErrors}`);
   console.log(`  - Archivos guardados en: ${OUT_ROOT}`);
   console.log('='.repeat(50));
+
+  // Generar índice de imágenes
+  console.log('\n📋 Generando índice de imágenes...');
+  const { execSync } = require('child_process');
+  try {
+    execSync('node scripts/generate-images-index.js', { stdio: 'inherit' });
+  } catch (err) {
+    console.warn('No se pudo generar el índice automáticamente. Ejecuta manualmente:');
+    console.log('  npm run generate-index');
+  }
 })();
 
